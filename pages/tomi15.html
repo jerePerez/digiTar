@@ -1,0 +1,753 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomi 15 — Invitación Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F26422',
+        'on-accent': '#170B07',
+        'paper': '#FFF1EC',
+        'on-paper': '#261813',
+        'dark-primary': '#FFB599',
+        'dark-on-primary': '#5A1C00',
+        'dark-primary-container': '#F26422',
+        'dark-on-primary-container': '#421200',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#581E03',
+        'dark-secondary-container': '#753317',
+        'dark-on-secondary-container': '#FB9E79',
+        'dark-surface': '#1D100C',
+        'dark-surface-dim': '#170B07',
+        'dark-surface-bright': '#463630',
+        'dark-surface-container-lowest': '#170B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2A1C17',
+        'dark-surface-container-high': '#352721',
+        'dark-surface-container-highest': '#41312B',
+        'dark-on-surface': '#F7DDD4',
+        'dark-on-surface-variant': '#E1BFB3',
+        'dark-outline': '#A88A7F',
+        'dark-outline-variant': '#594138',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"League Gothic"', 'sans-serif'],
+        'headline': ['"League Gothic"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Schibsted Grotesk"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['120px', { lineHeight: '112px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '62px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '40px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Schibsted+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .display-crushed {
+      -webkit-text-stroke: 0.75px currentColor;
+      letter-spacing: -0.015em;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reduce-motion-static { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-surface font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- BALÓN CENTRADO FIJO -->
+  <div id="basketball-stage" class="fixed inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <svg class="absolute w-[520px] h-[520px] opacity-15" viewBox="0 0 1000 1000" fill="none">
+      <circle cx="500" cy="500" r="460" stroke="#A88A7F" stroke-width="1.5" stroke-dasharray="6 10"></circle>
+      <circle cx="500" cy="500" r="340" stroke="#594138" stroke-width="1"></circle>
+      <line x1="40" y1="500" x2="960" y2="500" stroke="#594138" stroke-width="1"></line>
+      <line x1="500" y1="40" x2="500" y2="960" stroke="#594138" stroke-width="1"></line>
+    </svg>
+
+    <div class="relative w-[290px] h-[290px] flex items-center justify-center">
+      <div class="absolute inset-0 rounded-full opacity-55 blur-3xl" style="background: radial-gradient(circle at 42% 38%, rgba(242, 100, 34, 0.38) 0%, rgba(166, 59, 0, 0.14) 52%, transparent 74%);"></div>
+
+      <svg id="basketball-svg" class="relative w-full h-full drop-shadow-[0_24px_36px_rgba(0,0,0,0.85)]" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="ball-sphere-clip">
+            <circle cx="300" cy="300" r="270"></circle>
+          </clipPath>
+
+          <radialGradient id="leather-base" cx="38%" cy="32%" r="68%" fx="34%" fy="28%">
+            <stop offset="0%" stop-color="#FF8342"></stop>
+            <stop offset="28%" stop-color="#E85D1A"></stop>
+            <stop offset="65%" stop-color="#BC3F08"></stop>
+            <stop offset="88%" stop-color="#742102"></stop>
+            <stop offset="100%" stop-color="#3A0E00"></stop>
+          </radialGradient>
+
+          <pattern id="pebble-pattern" width="12" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.45" fill="#4E1600" opacity="0.34"></circle>
+            <circle cx="2.5" cy="2.5" r="0.65" fill="#FFB288" opacity="0.28"></circle>
+            <circle cx="9" cy="3" r="1.35" fill="#4E1600" opacity="0.3"></circle>
+            <circle cx="8.5" cy="2.5" r="0.6" fill="#FFB288" opacity="0.24"></circle>
+            <circle cx="6" cy="9" r="1.45" fill="#4E1600" opacity="0.34"></circle>
+            <circle cx="5.5" cy="8.5" r="0.65" fill="#FFB288" opacity="0.26"></circle>
+            <circle cx="0" cy="9" r="1.2" fill="#4E1600" opacity="0.26"></circle>
+            <circle cx="12" cy="9" r="1.2" fill="#4E1600" opacity="0.26"></circle>
+          </pattern>
+
+          <filter id="leather-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="14" result="noise"></feTurbulence>
+            <feColorMatrix type="matrix" values="
+              0 0 0 0 0.15
+              0 0 0 0 0.04
+              0 0 0 0 0.01
+              0 0 0 0.16 0" in="noise" result="coloredNoise"></feColorMatrix>
+            <feComposite operator="in" in="coloredNoise" in2="SourceGraphic"></feComposite>
+          </filter>
+
+          <radialGradient id="studio-specular" cx="32%" cy="26%" r="48%">
+            <stop offset="0%" stop-color="#FFF2E8" stop-opacity="0.46"></stop>
+            <stop offset="28%" stop-color="#FF9A62" stop-opacity="0.22"></stop>
+            <stop offset="70%" stop-color="#E85D1A" stop-opacity="0"></stop>
+          </radialGradient>
+
+          <radialGradient id="studio-occlusion" cx="50%" cy="50%" r="50%">
+            <stop offset="68%" stop-color="#170B07" stop-opacity="0"></stop>
+            <stop offset="88%" stop-color="#170B07" stop-opacity="0.42"></stop>
+            <stop offset="100%" stop-color="#0C0503" stop-opacity="0.88"></stop>
+          </radialGradient>
+
+          <radialGradient id="rim-bounce" cx="78%" cy="78%" r="45%">
+            <stop offset="0%" stop-color="#FF9E6D" stop-opacity="0.24"></stop>
+            <stop offset="55%" stop-color="#F26422" stop-opacity="0.06"></stop>
+            <stop offset="100%" stop-color="#170B07" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+
+        <circle cx="300" cy="300" r="270" fill="url(#leather-base)"></circle>
+
+        <g clip-path="url(#ball-sphere-clip)">
+          <g id="basketball-spin" transform="rotate(0 300 300)">
+            <path d="M 30 300 A 270 270 0 0 1 300 30 L 300 300 Z" fill="#FF7B38" opacity="0.1"></path>
+            <path d="M 300 570 A 270 270 0 0 1 30 300 L 300 300 Z" fill="#5E1900" opacity="0.14"></path>
+            <path d="M 570 300 A 270 270 0 0 1 300 570 L 300 300 Z" fill="#FF7B38" opacity="0.08"></path>
+
+            <circle cx="300" cy="300" r="272" fill="url(#pebble-pattern)"></circle>
+            <circle cx="300" cy="300" r="272" fill="#261813" filter="url(#leather-grain)" opacity="0.65"></circle>
+
+            <g transform="translate(300, 148)" opacity="0.72">
+              <rect x="-56" y="-22" width="112" height="44" rx="4" fill="none" stroke="#361002" stroke-width="2" opacity="0.75"></rect>
+              <rect x="-56" y="-21" width="112" height="44" rx="4" fill="none" stroke="#FFB599" stroke-width="1" opacity="0.35"></rect>
+              <text x="0" y="6" text-anchor="middle" font-family="'League Gothic', sans-serif" font-size="28" letter-spacing="3" fill="#2A0B00">TOMI • 15</text>
+              <text x="0" y="5" text-anchor="middle" font-family="'League Gothic', sans-serif" font-size="28" letter-spacing="3" fill="#FFA67A" opacity="0.45">TOMI • 15</text>
+            </g>
+
+            <g transform="translate(300, 456)" opacity="0.55">
+              <text x="0" y="0" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="11" letter-spacing="2.5" fill="#260A00">EDITION // 12·12</text>
+            </g>
+
+            <g fill="none" stroke="#240D04" stroke-width="14" stroke-linecap="round" opacity="0.45">
+              <line x1="20" y1="300" x2="580" y2="300"></line>
+              <line x1="300" y1="20" x2="300" y2="580"></line>
+              <path d="M 102 92 C 218 206, 218 394, 102 508"></path>
+              <path d="M 498 92 C 382 206, 382 394, 498 508"></path>
+            </g>
+
+            <g fill="none" stroke="#0D0604" stroke-width="10.5" stroke-linecap="round">
+              <line x1="20" y1="300" x2="580" y2="300"></line>
+              <line x1="300" y1="20" x2="300" y2="580"></line>
+              <path d="M 102 92 C 218 206, 218 394, 102 508"></path>
+              <path d="M 498 92 C 382 206, 382 394, 498 508"></path>
+            </g>
+
+            <g fill="none" stroke="#221511" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+              <line x1="20" y1="299.5" x2="580" y2="299.5"></line>
+              <line x1="299.5" y1="20" x2="299.5" y2="580"></line>
+              <path d="M 101.5 92 C 217.5 206, 217.5 394, 101.5 508"></path>
+              <path d="M 497.5 92 C 381.5 206, 381.5 394, 497.5 508"></path>
+            </g>
+          </g>
+        </g>
+
+        <circle cx="300" cy="300" r="270" fill="url(#studio-specular)"></circle>
+        <circle cx="300" cy="300" r="270" fill="url(#rim-bounce)"></circle>
+        <circle cx="300" cy="300" r="270" fill="url(#studio-occlusion)"></circle>
+        <circle cx="300" cy="300" r="269.5" fill="none" stroke="#FF9B68" stroke-width="1" opacity="0.22"></circle>
+      </svg>
+    </div>
+  </div>
+
+  <!-- INVITACIÓN -->
+  <main class="relative z-10 min-h-screen w-full px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <header class="w-full flex flex-col gap-gutter-sm border-b border-dark-outline-variant pb-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span role="status" class="shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-mono text-mono-sm uppercase">
+          <span>15 AÑOS</span>
+        </span>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs border border-dark-outline-variant bg-dark-surface-container/80">
+          <span role="status" aria-label="Scroll activo" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          <span id="rotation-readout" class="font-mono text-mono-sm uppercase text-dark-on-surface tabular-nums">
+            GIRO 0° • SCROLL ↑↓
+          </span>
+        </div>
+      </div>
+      <span class="font-mono text-mono-sm uppercase text-dark-on-surface-variant">
+        EDICIÓN NOCTURNA // CUMPLE DE TOMI
+      </span>
+    </header>
+
+    <section class="border-l-2 border-accent pl-gutter-md py-gutter-xs bg-dark-surface-dim">
+      <span class="font-mono text-mono-sm uppercase text-dark-primary block mb-gutter-xs">
+        TE INVITO A FESTEJAR
+      </span>
+      <h1 class="font-display text-display-xl-mobile uppercase text-dark-on-surface leading-none">
+        TOMI <span class="text-accent">15</span>
+      </h1>
+      <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs text-pretty">
+        Una noche de básquet, música y amigos para celebrar los 15 años de Tomi.
+      </p>
+    </section>
+
+    <div class="min-h-[260px] flex flex-col items-center justify-end pointer-events-none">
+      <div class="px-gutter-md py-gutter-xs border border-dark-outline-variant bg-dark-surface-container-lowest/85">
+        <span id="scroll-direction-hint" class="font-mono text-mono-sm uppercase text-dark-on-surface-variant">
+          Deslizá ↑↓ para girar el balón
+        </span>
+      </div>
+    </div>
+
+    <section class="flex flex-col gap-gutter-md">
+      <!-- FECHA -->
+      <article class="bg-dark-surface-container/90 border border-dark-outline-variant rounded-none p-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+          <h2 class="font-mono text-mono-sm uppercase text-dark-primary">FECHA</h2>
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">calendar_today</span>
+        </header>
+        <p class="font-headline text-headline-lg-mobile uppercase text-dark-on-surface">
+          Sábado 12 de Diciembre
+        </p>
+      </article>
+
+      <!-- HORA -->
+      <article class="bg-dark-surface-container/90 border border-dark-outline-variant rounded-none p-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+          <h2 class="font-mono text-mono-sm uppercase text-dark-primary">HORA</h2>
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">schedule</span>
+        </header>
+        <p class="font-headline text-headline-lg-mobile uppercase text-dark-on-surface tabular-nums">
+          21:00 a 02:00 hs
+        </p>
+        <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs">
+          Desde las 21:00 a las 02:00
+        </p>
+      </article>
+
+      <!-- DIRECCIÓN -->
+      <article class="bg-dark-surface-container/90 border border-dark-outline-variant rounded-none p-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+          <h2 class="font-mono text-mono-sm uppercase text-dark-primary">DIRECCIÓN</h2>
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">stadium</span>
+        </header>
+        <div class="mb-gutter-md">
+          <p class="font-display text-display-lg-mobile uppercase text-dark-on-surface leading-none">
+            Rodrigo de Triana 1381
+          </p>
+          <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs">
+            Puntualidad para el salto inicial a las 21:00.
+          </p>
+        </div>
+        <footer class="pt-gutter-md border-t border-dark-outline-variant flex flex-wrap items-center gap-gutter-sm">
+          <a href="https://www.google.com/maps/search/?api=1&query=Rodrigo+de+Triana+1381" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border-2 border-accent text-dark-primary font-label text-label-md uppercase transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+            <span>Ver en Google Maps</span>
+          </a>
+          <button id="copy-address-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border-2 border-dark-on-surface text-dark-on-surface font-label text-label-md uppercase transition-colors duration-state-change ease-state-change hover:bg-dark-on-surface hover:text-dark-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span id="copy-address-label">Copiar</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- RSVP -->
+      <div class="bg-dark-surface-container-low/95 border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm uppercase text-dark-primary">
+            CONFIRMACIÓN // #15
+          </span>
+          <span id="rsvp-status" class="font-mono text-mono-sm uppercase text-dark-on-surface-variant">
+            PENDIENTE
+          </span>
+        </div>
+
+        <form id="rsvp-form" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="rsvp-name" class="font-mono text-mono-sm uppercase text-dark-on-surface-variant">
+              Tu nombre y apellido
+            </label>
+            <input id="rsvp-name" name="guestName" type="text" required maxlength="80" autocomplete="name" placeholder="Ej. Lucas Martínez" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-accent focus:ring-0">
+          </div>
+
+          <button id="rsvp-btn" type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-accent text-on-accent font-label text-label-md uppercase transition-colors duration-state-change ease-state-change hover:bg-dark-primary active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_basketball</span>
+            <span id="rsvp-btn-label">Confirmar asistencia</span>
+          </button>
+
+          <p id="rsvp-error" class="hidden font-body text-body-md text-dark-primary" role="alert"></p>
+        </form>
+
+        <div id="rsvp-confirmed-panel" class="hidden flex-col gap-gutter-sm border-t border-dark-outline-variant pt-gutter-md">
+          <p id="rsvp-confirmed-message" class="font-body text-body-md text-dark-on-surface">
+            ¡Asistencia confirmada! Nos vemos en la cancha.
+          </p>
+          <button id="rsvp-edit-btn" type="button" class="self-start inline-flex items-center gap-gutter-xs font-mono text-mono-sm uppercase text-dark-primary hover:underline">
+            <span>Modificar respuesta</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="w-full flex flex-col gap-gutter-xs border-t border-dark-outline-variant pt-gutter-md">
+      <span class="font-mono text-mono-sm uppercase text-dark-outline">
+        TOMI • 15 AÑOS • SÁBADO 12 DE DICIEMBRE
+      </span>
+      <span class="font-mono text-mono-sm uppercase text-dark-on-surface-variant">
+        21:00 — 02:00 • RODRIGO DE TRIANA 1381
+      </span>
+      <a href="#admin" class="self-start mt-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs border border-dark-outline-variant rounded-full font-mono text-mono-sm uppercase text-dark-outline opacity-70 hover:opacity-100 hover:border-accent hover:text-dark-primary transition">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+        <span>Admin</span>
+      </a>
+    </footer>
+
+  </main>
+
+  <!-- ===== MÓDULO ADMIN (se abre con el link del footer o con tusitio/#admin) ===== -->
+  <div id="admin-panel" class="hidden fixed inset-0 z-50 bg-dark-surface-dim overflow-y-auto px-gutter-lg py-gutter-xl">
+    <div class="w-full max-w-md mx-auto flex flex-col gap-gutter-lg">
+
+      <header class="border-b border-dark-outline-variant pb-gutter-md flex items-start justify-between gap-gutter-sm">
+        <div>
+          <span class="font-mono text-mono-sm uppercase text-dark-primary block">PANEL PRIVADO</span>
+          <h2 class="font-display text-display-xl-mobile uppercase leading-none">TOMI <span class="text-accent">15</span> // INVITADOS</h2>
+        </div>
+        <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+          <button id="admin-close" type="button" class="font-mono text-mono-sm uppercase text-dark-primary hover:underline">Ver invitación</button>
+          <button id="admin-logout" type="button" class="hidden font-mono text-mono-sm uppercase text-dark-on-surface-variant hover:underline">Salir</button>
+        </div>
+      </header>
+
+      <!-- Login -->
+      <section id="admin-login" class="bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg">
+        <form id="admin-login-form" class="flex flex-col gap-gutter-sm">
+          <label for="admin-pass" class="font-mono text-mono-sm uppercase text-dark-on-surface-variant">Clave de acceso</label>
+          <input id="admin-pass" type="password" required autocomplete="current-password" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface focus:border-accent focus:ring-0">
+          <button id="admin-login-btn" type="submit" class="w-full mt-gutter-xs rounded-full bg-accent text-on-accent px-gutter-xl py-gutter-md font-label text-label-md uppercase hover:bg-dark-primary active:scale-95 disabled:opacity-60 transition-colors">
+            Entrar
+          </button>
+          <p id="admin-login-msg" class="hidden font-body text-body-md text-dark-primary" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- Lista -->
+      <section id="admin-data" class="hidden flex-col gap-gutter-md">
+        <div class="flex items-center justify-between bg-dark-surface-container-low border border-dark-outline-variant px-gutter-lg py-gutter-md">
+          <span class="font-mono text-mono-sm uppercase text-dark-primary">CONFIRMADOS</span>
+          <span id="admin-count" class="font-display text-display-lg leading-none text-accent">0</span>
+        </div>
+
+        <input id="admin-search" type="search" placeholder="Buscar por nombre..." class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-accent focus:ring-0">
+
+        <ul id="admin-list" class="flex flex-col gap-gutter-sm"></ul>
+
+        <p id="admin-empty" class="hidden text-center font-body text-body-md text-dark-on-surface-variant py-gutter-lg">Todavía no hay confirmaciones.</p>
+
+        <button id="admin-copy" type="button" class="rounded-full border-2 border-dark-on-surface text-dark-on-surface px-gutter-lg py-gutter-sm font-label text-label-md uppercase hover:bg-dark-on-surface hover:text-dark-surface transition-colors">
+          Copiar lista
+        </button>
+      </section>
+
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, doc, setDoc, serverTimestamp,
+      onSnapshot, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    // ⚠️ REEMPLAZÁ con la config de tu proyecto Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyAiIaBudNMxP04hiLGeBOy9fIU2x3TBoC4",
+      authDomain: "tomi-11233.firebaseapp.com",
+      projectId: "tomi-11233",
+      storageBucket: "tomi-11233.firebasestorage.app",
+      messagingSenderId: "494065516182",
+      appId: "1:494065516182:web:0b552461f1e4c081cf8cb7"
+};
+
+    // ⚠️ Email del usuario admin creado en Authentication (debe coincidir con las reglas)
+    const ADMIN_EMAIL = "tomi@tomi15.com";
+    const COLLECTION = "rsvp_tomi15";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const $ = (id) => document.getElementById(id);
+
+    /* ---------- BALÓN GIRATORIO ---------- */
+    var ballSpin = $('basketball-spin');
+    var readout = $('rotation-readout');
+    var hint = $('scroll-direction-hint');
+
+    var currentAngle = 0;
+    var targetAngle = 0;
+    var lastScrollY = window.scrollY || window.pageYOffset || 0;
+    var lastDirection = 0;
+    var rafId = null;
+
+    function updateReadout(dir) {
+      if (!readout) return;
+      var normalized = Math.round(currentAngle);
+      var arrow = dir > 0 ? '↻ HORARIO' : dir < 0 ? '↺ ANTIHORARIO' : 'SCROLL ↑↓';
+      readout.textContent = 'GIRO ' + normalized + '° • ' + arrow;
+      if (hint && dir !== 0) {
+        hint.textContent = dir > 0
+          ? 'Girando hacia adelante (scroll abajo ↓)'
+          : 'Invirtiendo giro (scroll arriba ↑)';
+      }
+    }
+
+    function animate() {
+      var diff = targetAngle - currentAngle;
+      if (Math.abs(diff) > 0.05) {
+        currentAngle += diff * 0.14;
+        ballSpin.setAttribute('transform', 'rotate(' + currentAngle.toFixed(2) + ' 300 300)');
+        updateReadout(lastDirection);
+        rafId = requestAnimationFrame(animate);
+      } else {
+        currentAngle = targetAngle;
+        ballSpin.setAttribute('transform', 'rotate(' + currentAngle.toFixed(2) + ' 300 300)');
+        updateReadout(lastDirection);
+        rafId = null;
+      }
+    }
+
+    function scheduleAnimate() {
+      if (!rafId) rafId = requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('wheel', function (e) {
+      if (e.deltaY === 0) return;
+      lastDirection = e.deltaY > 0 ? 1 : -1;
+      targetAngle += e.deltaY * 0.35;
+      scheduleAnimate();
+    }, { passive: true });
+
+    window.addEventListener('scroll', function () {
+      var nowY = window.scrollY || window.pageYOffset || 0;
+      var delta = nowY - lastScrollY;
+      lastScrollY = nowY;
+      if (delta !== 0) {
+        lastDirection = delta > 0 ? 1 : -1;
+        targetAngle += delta * 0.45;
+        scheduleAnimate();
+      }
+    }, { passive: true });
+
+    var lastTouchY = null;
+    window.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length > 0) lastTouchY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function (e) {
+      if (lastTouchY === null || !e.touches || e.touches.length === 0) return;
+      var currentY = e.touches[0].clientY;
+      var delta = lastTouchY - currentY;
+      lastTouchY = currentY;
+      if (delta !== 0) {
+        lastDirection = delta > 0 ? 1 : -1;
+        targetAngle += delta * 0.6;
+        scheduleAnimate();
+      }
+    }, { passive: true });
+
+    /* ---------- COPIAR DIRECCIÓN ---------- */
+    var copyBtn = $('copy-address-btn');
+    var copyLabel = $('copy-address-label');
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('Rodrigo de Triana 1381').catch(function () {});
+      }
+      copyLabel.textContent = '¡Copiada!';
+      setTimeout(function () { copyLabel.textContent = 'Copiar'; }, 2200);
+    });
+
+    /* ---------- RSVP + FIREBASE ---------- */
+    var rsvpForm = $('rsvp-form');
+    var rsvpNameInput = $('rsvp-name');
+    var rsvpStatus = $('rsvp-status');
+    var rsvpBtn = $('rsvp-btn');
+    var rsvpBtnLabel = $('rsvp-btn-label');
+    var rsvpError = $('rsvp-error');
+    var rsvpConfirmedPanel = $('rsvp-confirmed-panel');
+    var rsvpConfirmedMsg = $('rsvp-confirmed-message');
+    var rsvpEditBtn = $('rsvp-edit-btn');
+
+    var LS_NAME = 'tomi15_rsvp_guest';
+    var LS_ID = 'tomi15_rsvp_id';
+
+    function showConfirmed(guestName) {
+      rsvpForm.classList.add('hidden');
+      rsvpConfirmedPanel.classList.remove('hidden');
+      rsvpConfirmedPanel.classList.add('flex');
+      rsvpStatus.textContent = 'CONFIRMADO ✓';
+      rsvpConfirmedMsg.textContent = '¡Gracias ' + guestName + '! Tu lugar para los 15 de Tomi está confirmado.';
+    }
+
+    function showError(msg) {
+      rsvpError.textContent = msg;
+      rsvpError.classList.toggle('hidden', !msg);
+    }
+
+    try {
+      var savedGuest = localStorage.getItem(LS_NAME);
+      if (savedGuest) {
+        rsvpNameInput.value = savedGuest;
+        showConfirmed(savedGuest);
+      }
+    } catch (err) {}
+
+    rsvpForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var guestName = rsvpNameInput.value.trim();
+      if (!guestName) return;
+
+      showError('');
+      rsvpBtn.disabled = true;
+      rsvpBtnLabel.textContent = 'Enviando...';
+
+      try {
+        var savedId = null;
+        try { savedId = localStorage.getItem(LS_ID); } catch (err) {}
+
+        if (savedId) {
+          await setDoc(doc(db, COLLECTION, savedId), {
+            name: guestName,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } else {
+          var ref = await addDoc(collection(db, COLLECTION), {
+            name: guestName,
+            attending: true,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          try { localStorage.setItem(LS_ID, ref.id); } catch (err) {}
+        }
+
+        try { localStorage.setItem(LS_NAME, guestName); } catch (err) {}
+        showConfirmed(guestName);
+        targetAngle += 180;
+        lastDirection = 1;
+        scheduleAnimate();
+      } catch (err) {
+        console.error('Error guardando RSVP:', err);
+        showError('No pudimos guardar tu confirmación. Probá de nuevo en un momento.');
+      } finally {
+        rsvpBtn.disabled = false;
+        rsvpBtnLabel.textContent = 'Confirmar asistencia';
+      }
+    });
+
+    rsvpEditBtn.addEventListener('click', function () {
+      rsvpConfirmedPanel.classList.add('hidden');
+      rsvpConfirmedPanel.classList.remove('flex');
+      rsvpForm.classList.remove('hidden');
+      rsvpStatus.textContent = 'PENDIENTE';
+    });
+
+    /* ---------- MÓDULO ADMIN ---------- */
+    var panel = $('admin-panel');
+    var adminLogin = $('admin-login');
+    var adminData = $('admin-data');
+    var adminLogout = $('admin-logout');
+    var adminLoginBtn = $('admin-login-btn');
+    var adminLoginMsg = $('admin-login-msg');
+    var adminList = $('admin-list');
+    var adminCount = $('admin-count');
+    var adminEmpty = $('admin-empty');
+    var adminSearch = $('admin-search');
+    var adminCopy = $('admin-copy');
+
+    var unsubscribe = null;
+    var guests = [];
+
+    function checkHash() {
+      var open = location.hash === '#admin';
+      panel.classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    window.addEventListener('hashchange', checkHash);
+    checkHash();
+
+    $('admin-close').addEventListener('click', function () {
+      history.replaceState(null, '', location.pathname + location.search);
+      checkHash();
+    });
+
+    function formatDate(ts) {
+      if (!ts || !ts.toDate) return '';
+      return ts.toDate().toLocaleString('es-AR', {
+        day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function renderGuests() {
+      var term = adminSearch.value.trim().toLowerCase();
+      var filtered = guests.filter(function (g) { return g.name.toLowerCase().includes(term); });
+
+      adminCount.textContent = guests.length;
+      adminList.replaceChildren();
+      adminEmpty.classList.toggle('hidden', filtered.length > 0);
+      adminEmpty.textContent = 'Todavía no hay confirmaciones.';
+
+      filtered.forEach(function (g, i) {
+        var li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-gutter-md bg-dark-surface-container border border-dark-outline-variant px-gutter-lg py-gutter-md';
+
+        var left = document.createElement('div');
+        left.className = 'flex items-center gap-gutter-md min-w-0';
+
+        var num = document.createElement('span');
+        num.className = 'font-mono text-mono-sm text-accent';
+        num.textContent = String(i + 1).padStart(2, '0');
+
+        var name = document.createElement('span');
+        name.className = 'font-body font-semibold truncate';
+        name.textContent = g.name;
+
+        left.append(num, name);
+
+        var date = document.createElement('span');
+        date.className = 'font-mono text-[11px] text-dark-outline shrink-0';
+        date.textContent = formatDate(g.createdAt);
+
+        li.append(left, date);
+        adminList.appendChild(li);
+      });
+    }
+
+    function startListening() {
+      if (unsubscribe) unsubscribe();
+      var q = query(collection(db, COLLECTION), orderBy('createdAt', 'desc'));
+      unsubscribe = onSnapshot(q, function (snap) {
+        guests = snap.docs.map(function (d) {
+          return { id: d.id, name: d.data().name || '(sin nombre)', createdAt: d.data().createdAt };
+        });
+        renderGuests();
+      }, function (err) {
+        console.error('Error leyendo invitados:', err);
+        adminEmpty.textContent = 'No se pudo cargar la lista (permisos).';
+        adminEmpty.classList.remove('hidden');
+      });
+    }
+
+    onAuthStateChanged(auth, function (user) {
+      var ok = user && user.email === ADMIN_EMAIL;
+      adminLogin.classList.toggle('hidden', !!ok);
+      adminData.classList.toggle('hidden', !ok);
+      adminData.classList.toggle('flex', !!ok);
+      adminLogout.classList.toggle('hidden', !ok);
+      if (ok) {
+        startListening();
+      } else {
+        if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+        guests = [];
+      }
+    });
+
+    $('admin-login-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      adminLoginMsg.classList.add('hidden');
+      adminLoginBtn.disabled = true;
+      adminLoginBtn.textContent = 'Verificando...';
+      try {
+        await signInWithEmailAndPassword(auth, ADMIN_EMAIL, $('admin-pass').value);
+        $('admin-pass').value = '';
+      } catch (err) {
+        console.error(err);
+        adminLoginMsg.textContent = err.code === 'auth/too-many-requests'
+          ? 'Demasiados intentos. Esperá unos minutos.'
+          : 'Clave incorrecta.';
+        adminLoginMsg.classList.remove('hidden');
+      } finally {
+        adminLoginBtn.disabled = false;
+        adminLoginBtn.textContent = 'Entrar';
+      }
+    });
+
+    adminLogout.addEventListener('click', function () { signOut(auth); });
+    adminSearch.addEventListener('input', renderGuests);
+
+    adminCopy.addEventListener('click', async function () {
+      var text = guests.map(function (g, i) { return (i + 1) + '. ' + g.name; }).join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        adminCopy.textContent = '¡Copiada!';
+      } catch (err) {
+        adminCopy.textContent = 'No se pudo copiar';
+      }
+      setTimeout(function () { adminCopy.textContent = 'Copiar lista'; }, 2000);
+    });
+  </script>
+
+</body></html>
