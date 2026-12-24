@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafío YSY A — Regalo para Pipi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#EF4444',
+        'primary-container': '#3B0A0A',
+        'on-primary-container': '#FECACA',
+        'gold': '#EAB308',
+        'on-gold': '#0A0A0B',
+        'gold-container': '#2E2204',
+        'on-gold-container': '#FEF08A',
+        'silver': '#C4C7CE',
+        'on-silver': '#0A0A0B',
+        'surface': '#0A0A0B',
+        'surface-container-low': '#101012',
+        'surface-container': '#141416',
+        'surface-container-high': '#1F1F23',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#C4C7CE',
+        'outline': '#3F4147',
+        'outline-accent': '#DC2626',
+        'outline-gold': '#EAB308',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#0F291A',
+        'on-success-container': '#86EFAC',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#2D1214',
+        'on-error-container': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'question-transition': '320ms',
+        'stage-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'question-transition': '0ms',
+        'stage-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'question-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'stage-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes stageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes stageExit {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.985);
+      }
+    }
+
+    @keyframes optionShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes pulseConfirm {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-stage-enter {
+      animation: stageEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .anim-stage-exit {
+      animation: stageExit 220ms cubic-bezier(0.3, 0, 1, 1) forwards;
+    }
+
+    .anim-shake {
+      animation: optionShake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .anim-confirm {
+      animation: pulseConfirm 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-stage-enter,
+      .anim-stage-exit,
+      .anim-shake,
+      .anim-confirm {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col justify-between bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Floating Perimeter Top Chrome -->
+    <header class="w-full max-w-5xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-sm bg-surface-container border border-outline px-gutter-md py-gutter-xs rounded-full">
+        <!-- COMPONENT: badge-dot -->
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Desafío activo" class="inline-block w-2.5 h-2.5 rounded-full bg-primary"></span>
+        <span data-design-text-token="label-mono" class="font-label text-label-mono text-on-surface uppercase tabular-nums">EDICIÓN YSY A</span>
+      </div>
+
+      <span data-design-text-token="label-mono" class="hidden sm:inline-block font-label text-label-mono text-gold uppercase tracking-widest">SPONSOR DIOS · PIPI</span>
+
+      <!-- COMPONENT: button-secondary -->
+      <button id="restart-top-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetQuiz()" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container text-on-surface-variant border border-outline hover:border-outline-gold hover:text-on-surface hover:bg-surface-container-high active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-md py-gutter-xs rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+        <span data-design-text-token="label-lg">Reiniciar</span>
+      </button>
+    </header>
+
+    <!-- Main Stage Container -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex flex-col justify-center">
+
+      <!-- STAGE 1: WELCOME -->
+      <section id="stage-welcome" class="anim-stage-enter flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Stadium-Masked Hero Media Frame -->
+        <div class="relative w-full max-w-3xl rounded-lg overflow-hidden border border-outline bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqlw5_4WhAmn8bV1V-IxRojzA38sbvWJlw6fI2oLiKICxdrsFn4hGgbsTlzmiEtPvRpZ010j7Nc141IWz_scyst31zV9S-AvB1DZ9b242zWtKQERbLAC1Fj71I_HKqLghwGSaE0wldi2ukcD_dcuiaVZhOfu39WboPOJeyq_glf_AOb0asuiqFBV6M4rJ4LFoukzQsc6f25oR2p4YQXDz3NRDu3w1ok9ZbZMbLHD8fG01ww4rcSZLa" alt="Micrófono plateado y dorado bajo reflectores rojos en escenario oscuro" class="w-full h-56 sm:h-72 md:h-80 object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-center justify-between gap-gutter-sm">
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center bg-gold-container text-on-gold-container border border-outline-gold px-gutter-md py-gutter-xs rounded-full font-label text-label-mono tabular-nums">
+              <span data-design-text-token="label-mono">10 PREGUNTAS</span>
+            </span>
+            <span data-design-text-token="label-mono" class="font-label text-label-mono text-silver uppercase">PREMIO SECRETO</span>
+          </div>
+        </div>
+
+        <div class="max-w-2xl flex flex-col items-center gap-gutter-md">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase tracking-tight text-balance">
+            Hola Pipi
+          </h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Hola Pipi. Para recibir tu regalo deberás responder algunas preguntas correctamente. Presiona el botón para continuar
+          </p>
+
+          <div class="pt-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="start-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="startQuiz()" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold px-gutter-xl py-gutter-md rounded-full font-body text-label-lg transition-transform duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+              <span data-design-text-token="label-lg">Continuar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: QUIZ -->
+      <section id="stage-quiz" hidden class="w-full max-w-2xl mx-auto flex flex-col gap-gutter-lg">
+        <!-- Scoreboard Progress Header -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span id="question-counter" data-design-text-token="label-mono" class="font-label text-label-mono text-gold uppercase tabular-nums">PREGUNTA 01 / 10</span>
+            <span id="question-category" data-design-text-token="label-mono" class="font-label text-label-mono text-silver uppercase">IDENTIDAD</span>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden border border-outline">
+            <div id="quiz-progress-bar" class="h-full bg-primary rounded-full transition-transform duration-question-transition ease-question-transition origin-left" style="transform: scaleX(0.1);"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article id="question-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-container border border-outline rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 id="question-text" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              ¿Cuál es el nombre real de YSY A?
+            </h2>
+          </header>
+
+          <!-- Multiple-Choice Options -->
+          <div id="options-list" class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Opciones de respuesta">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Feedback & Next Row -->
+          <footer class="flex flex-wrap items-center justify-between gap-gutter-md min-h-[44px]">
+            <div id="feedback-pill-area" class="flex items-center">
+              <!-- Populated on answer -->
+            </div>
+
+            <button id="next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="nextQuestion()" hidden class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold px-gutter-xl py-gutter-sm rounded-full font-body text-label-lg transition-transform duration-state-change ease-state-change cursor-pointer ml-auto">
+              <span id="next-btn-label" data-design-text-token="label-lg">Siguiente pregunta</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- STAGE 3: REWARD -->
+      <section id="stage-reward" hidden class="w-full max-w-2xl mx-auto flex flex-col items-center text-center gap-gutter-lg">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-surface-container border border-outline-gold rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col items-center gap-gutter-lg">
+          <div class="w-16 h-16 rounded-full bg-gold-container border border-outline-gold flex items-center justify-center text-gold">
+            <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+          </div>
+
+          <header class="flex flex-col items-center gap-gutter-sm">
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container px-gutter-md py-gutter-xs rounded-full font-label text-label-mono uppercase tabular-nums">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-mono">10 / 10 CORRECTAS</span>
+            </span>
+
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase tracking-tight text-balance">
+              ¡Sos una crack, Pipi!
+            </h2>
+          </header>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Superaste todo el desafío de YSY A. Tu regalo ya está desbloqueado: tocá el botón de abajo para mandarme un mensaje por WhatsApp y reclamarlo.
+          </p>
+
+          <footer class="pt-gutter-sm flex flex-col sm:flex-row items-center justify-center gap-gutter-md w-full">
+            <a id="claim-gift-link" href="https://wa.me/541130077936?text=%C2%A1Hola!%20Soy%20Pipi%2C%20respond%C3%AD%20las%2010%20preguntas%20de%20YSY%20A%20correctamente%20y%20vengo%20a%20reclamar%20mi%20regalo%20%F0%9F%8E%A4%F0%9F%94%A5%F0%9F%8E%81" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-gold text-on-gold hover:bg-primary hover:text-on-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-xl py-gutter-md rounded-full font-body text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">Reclamar regalo</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full max-w-5xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-center">
+      <span data-design-text-token="label-mono" class="font-label text-label-mono text-silver uppercase">HECHO ESPECIALMENTE PARA PIPI</span>
+    </footer>
+
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        category: "IDENTIDAD",
+        question: "¿Cuál es el nombre real de YSY A?",
+        options: [
+          { letter: "A", text: "Alejo Nahuel Acosta" },
+          { letter: "B", text: "Matías Ezequiel López" },
+          { letter: "C", text: "Tomás Nahuel Gómez" },
+          { letter: "D", text: "Lucas Gabriel Díaz" }
+        ],
+        correctIndex: 0
+      },
+      {
+        category: "ORÍGENES",
+        question: "¿Qué legendaria competencia de freestyle en Parque Rivadavia fundó YSY A en 2012?",
+        options: [
+          { letter: "A", text: "FMS Argentina" },
+          { letter: "B", text: "El Quinto Escalón" },
+          { letter: "C", text: "Halabalusa" },
+          { letter: "D", text: "Red Bull Batalla" }
+        ],
+        correctIndex: 1
+      },
+      {
+        category: "MODO DIABLO",
+        question: "¿Con qué otros dos referentes formó YSY A el histórico trío de trap argentino Modo Diablo?",
+        options: [
+          { letter: "A", text: "Khea y Cazzu" },
+          { letter: "B", text: "Trueno y Wos" },
+          { letter: "C", text: "Duki y Neo Pistea" },
+          { letter: "D", text: "Bhavi y C.R.O" }
+        ],
+        correctIndex: 2
+      },
+      {
+        category: "ÁLBUM DEBUT",
+        question: "¿Cómo se llamó su primer disco de estudio (2018), en honor a la dirección de 'La Mansión' en Villa Crespo?",
+        options: [
+          { letter: "A", text: "Hecho a Mano" },
+          { letter: "B", text: "Trap de Verdad" },
+          { letter: "C", text: "Mordiendo el Bozal" },
+          { letter: "D", text: "Antezana 247" }
+        ],
+        correctIndex: 3
+      },
+      {
+        category: "TRADICIÓN 11/11",
+        question: "¿Qué fecha especial elige YSY A casi todos los años para lanzar sus álbumes de estudio?",
+        options: [
+          { letter: "A", text: "11 de noviembre" },
+          { letter: "B", text: "12 de julio" },
+          { letter: "C", text: "25 de mayo" },
+          { letter: "D", text: "24 de diciembre" }
+        ],
+        correctIndex: 0
+      },
+      {
+        category: "SELLO DISCOGRÁFICO",
+        question: "¿Cómo se llama el sello discográfico independiente fundado por YSY A?",
+        options: [
+          { letter: "A", text: "Mueva Records" },
+          { letter: "B", text: "Sponsor Dios" },
+          { letter: "C", text: "SSJ Records" },
+          { letter: "D", text: "Dale Play" }
+        ],
+        correctIndex: 1
+      },
+      {
+        category: "YSYSMO (2022)",
+        question: "¿Por qué su exitoso álbum de 2022 recibió el nombre de 'YSYSMO'?",
+        options: [
+          { letter: "A", text: "Por un festival en Chile" },
+          { letter: "B", text: "Por el nombre de su primer estudio" },
+          { letter: "C", text: "Por el mini-sismo que provocó el pogo de sus fans" },
+          { letter: "D", text: "Por un apodo de su infancia" }
+        ],
+        correctIndex: 2
+      },
+      {
+        category: "INFLUENCIAS",
+        question: "¿Qué género tradicional argentino influyó fuertemente en su música desde chico por su familia?",
+        options: [
+          { letter: "A", text: "La chacarera" },
+          { letter: "B", text: "El chamamé" },
+          { letter: "C", text: "La cumbia santafesina" },
+          { letter: "D", text: "El tango" }
+        ],
+        correctIndex: 3
+      },
+      {
+        category: "EL AFTER DEL AFTER",
+        question: "¿Con qué artista español colaboró YSY A en 'Lugares que Llego' del álbum 'El After del After' (2023)?",
+        options: [
+          { letter: "A", text: "Quevedo" },
+          { letter: "B", text: "C. Tangana" },
+          { letter: "C", text: "Rels B" },
+          { letter: "D", text: "Bad Gyal" }
+        ],
+        correctIndex: 0
+      },
+      {
+        category: "DISCOGRAFÍA",
+        question: "¿Qué álbum lanzó YSY A el 11 de noviembre de 2019 como sucesor directo de 'Antezana 247'?",
+        options: [
+          { letter: "A", text: "Trap de Verdad" },
+          { letter: "B", text: "Hecho a Mano" },
+          { letter: "C", text: "Trampa al Tiempo" },
+          { letter: "D", text: "Mordiendo el Bozal" }
+        ],
+        correctIndex: 1
+      }
+    ];
+
+    let currentIndex = 0;
+    let questionSolved = false;
+
+    const stageWelcome = document.getElementById("stage-welcome");
+    const stageQuiz = document.getElementById("stage-quiz");
+    const stageReward = document.getElementById("stage-reward");
+
+    const questionCard = document.getElementById("question-card");
+    const questionCounter = document.getElementById("question-counter");
+    const questionCategory = document.getElementById("question-category");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const quizProgressBar = document.getElementById("quiz-progress-bar");
+    const feedbackPillArea = document.getElementById("feedback-pill-area");
+    const nextBtn = document.getElementById("next-btn");
+    const nextBtnLabel = document.getElementById("next-btn-label");
+
+    function transitionStage(fromEl, toEl, onBeforeShow) {
+      fromEl.classList.remove("anim-stage-enter");
+      fromEl.classList.add("anim-stage-exit");
+      setTimeout(() => {
+        fromEl.hidden = true;
+        fromEl.classList.remove("anim-stage-exit");
+        if (onBeforeShow) onBeforeShow();
+        toEl.hidden = false;
+        toEl.classList.remove("anim-stage-enter");
+        void toEl.offsetWidth;
+        toEl.classList.add("anim-stage-enter");
+      }, 210);
+    }
+
+    function startQuiz() {
+      currentIndex = 0;
+      transitionStage(stageWelcome, stageQuiz, renderQuestion);
+    }
+
+    function resetQuiz() {
+      const activeStage = !stageQuiz.hidden ? stageQuiz : (!stageReward.hidden ? stageReward : stageWelcome);
+      if (activeStage === stageWelcome) return;
+      currentIndex = 0;
+      transitionStage(activeStage, stageWelcome);
+    }
+
+    function renderQuestion() {
+      questionSolved = false;
+      const q = QUESTIONS[currentIndex];
+      const numStr = String(currentIndex + 1).padStart(2, "0");
+      const totalStr = String(QUESTIONS.length).padStart(2, "0");
+
+      questionCounter.textContent = `PREGUNTA ${numStr} / ${totalStr}`;
+      questionCategory.textContent = q.category;
+      questionText.textContent = q.question;
+      quizProgressBar.style.transform = `scaleX(${(currentIndex + 1) / QUESTIONS.length})`;
+
+      feedbackPillArea.innerHTML = "";
+      nextBtn.hidden = true;
+      nextBtnLabel.textContent = currentIndex === QUESTIONS.length - 1 ? "Ver mi regalo" : "Siguiente pregunta";
+
+      optionsList.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-component-id", "card-interactive-2");
+        btn.setAttribute("data-component-type", "card");
+        btn.setAttribute("data-component-variant", "interactive");
+        btn.className = "w-full text-left bg-surface-container-high border border-outline hover:border-outline-gold hover:bg-surface-container rounded p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+        btn.innerHTML = `
+          <div class="flex items-center gap-gutter-md">
+            <span data-design-text-token="label-mono" class="font-label text-label-mono text-gold bg-gold-container border border-outline-gold px-gutter-sm py-gutter-xs rounded-sm">${opt.letter}</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${opt.text}</span>
+          </div>
+          <span class="material-symbols-outlined text-silver" aria-hidden="true">arrow_forward</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIndex, btnEl) {
+      if (questionSolved) return;
+      const q = QUESTIONS[currentIndex];
+
+      if (selectedIndex === q.correctIndex) {
+        questionSolved = true;
+        btnEl.classList.remove("border-outline", "hover:border-outline-gold", "bg-surface-container-high");
+        btnEl.classList.add("border-success", "bg-success-container", "anim-confirm");
+
+        const allBtns = optionsList.querySelectorAll("button");
+        allBtns.forEach((b) => {
+          b.disabled = true;
+          b.classList.add("cursor-default");
+          if (b !== btnEl) b.classList.add("opacity-60");
+        });
+
+        feedbackPillArea.innerHTML = `
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-success-container text-on-success-container px-gutter-md py-gutter-xs rounded-full font-label text-label-mono uppercase">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-mono">¡Correcto!</span>
+          </span>
+        `;
+        nextBtn.hidden = false;
+      } else {
+        btnEl.classList.remove("border-outline", "anim-shake");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("border-error", "bg-error-container", "anim-shake");
+
+        feedbackPillArea.innerHTML = `
+          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs bg-error-container text-on-error-container px-gutter-md py-gutter-xs rounded-full font-label text-label-mono uppercase">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">cancel</span>
+            <span data-design-text-token="label-mono">Esa no era, intentá otra</span>
+          </span>
+        `;
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        questionCard.classList.add("anim-stage-exit");
+        setTimeout(() => {
+          questionCard.classList.remove("anim-stage-exit");
+          currentIndex++;
+          renderQuestion();
+          void questionCard.offsetWidth;
+          questionCard.classList.add("anim-stage-enter");
+          setTimeout(() => questionCard.classList.remove("anim-stage-enter"), 420);
+        }, 210);
+      } else {
+        transitionStage(stageQuiz, stageReward);
+      }
+    }
+  </script>
+
+
+
+</body></html>
